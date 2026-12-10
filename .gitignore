@@ -359,3 +359,4 @@ MigrationBackup/
 /client/package-lock.json
 azure.txt
 backend/Fotoblog/appsettings.Development.json
+.env
