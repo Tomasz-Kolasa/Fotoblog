@@ -1,10 +1,12 @@
 import Axios from 'axios';
 import Vue from 'vue'
 
-if(process.env.NODE_ENV=='production'){
-  Axios.defaults.baseURL= 'https://fotoblog-api-app.azurewebsites.net/api/'
-} else{
-  Axios.defaults.baseURL='https://localhost:5000/api/'
+if (process.env.VUE_APP_ENV === 'testing') {
+  Axios.defaults.baseURL = '/api/' // Nginx passes requests to the backend container
+} else if (process.env.NODE_ENV === 'production') {
+  Axios.defaults.baseURL = 'https://fotoblog-api-app.azurewebsites.net/api/'
+} else {
+  Axios.defaults.baseURL = 'https://localhost:5000/api/'
 }
 
 Vue.prototype.$http = Axios

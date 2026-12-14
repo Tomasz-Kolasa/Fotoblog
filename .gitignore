@@ -355,8 +355,16 @@ MigrationBackup/
 
 # Ionide (cross platform F# VS Code tools) working folder
 .ionide/
-/client/.gitignore
-/client/package-lock.json
 azure.txt
 backend/Fotoblog/appsettings.Development.json
 .env
+
+dist/
+build/
+out/
+
+.npm
+.eslintcache
+.stylelintcache
+.tsbuildinfo
+*.tsbuildinfo

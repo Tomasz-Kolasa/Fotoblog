@@ -35,8 +35,23 @@ services:
       - Auth__FirstTimeLoginCreds__Password=${AUTH_FIRST_TIME_LOGIN_CREDS_PASSWORD}
       - Email__Password=${EMAIL_PASSWORD}
       - ConnectionStrings__DefaultConnection=${CONNECTION_STRINGS_DEFAULT_CONNECTION}
+      - DOTNET_RUNNING_IN_CONTAINER=true
     networks:
       - app-network
+
+  frontend:
+      build:
+        context: ./frontend
+        dockerfile: Dockerfile
+        args:
+          - BUILD_MODE=${VUE_BUILD_MODE:-production} # production, if missing in .env
+      ports:
+        - "8080:80"
+      depends_on:
+        - backend
+      networks:
+        - app-network
+
 
 networks:
   app-network:
