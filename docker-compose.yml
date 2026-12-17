@@ -16,6 +16,15 @@ services:
     networks:
       - app-network
 
+  mailpit:
+      image: axllent/mailpit:latest
+      container_name: app-mailpit
+      ports:
+        - "8025:8025" # interface WWW: http://localhost:8025
+        - "1025:1025" # SMTP Port
+      networks:
+        - app-network
+
   backend:
     build:
       context: ./backend
@@ -24,11 +33,13 @@ services:
     depends_on:
       mssql:
         condition: service_healthy
+      mailpit:
+        condition: service_started
     ports:
       - "5001:5001"
     environment:
-      - ASPNETCORE_ENVIRONMENT=Testing
-      - DOTNET_ENVIRONMENT=Testing
+      - ASPNETCORE_ENVIRONMENT=${DOTNET_ENVIRONMENT:-Development} # Development, if missing in .env
+      - DOTNET_ENVIRONMENT=${DOTNET_ENVIRONMENT:-Development} # Development, if missing in .env
       - ASPNETCORE_URLS=http://+:5001
       - Auth__TokenSecretKey=${AUTH_TOKEN_SECRET_KEY}
       - Auth__FirstTimeLoginCreds__Login=${AUTH_FIRST_TIME_LOGIN_CREDS_LOGIN}

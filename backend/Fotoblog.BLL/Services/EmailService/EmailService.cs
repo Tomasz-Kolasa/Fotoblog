@@ -3,8 +3,6 @@ using Fotoblog.DAL;
 using MailKit.Net.Smtp;
 using MailKit.Security;
 using MediatR;
-using Microsoft.AspNetCore.Hosting;
-using Microsoft.AspNetCore.Hosting.Internal;
 using Microsoft.Extensions.Configuration;
 using MimeKit;
 using MimeKit.Text;
@@ -24,11 +22,11 @@ namespace Fotoblog.BLL.Services.EmailService
         {
             var clientUrl = _configuration.GetSection("Client:Url").Value;
 
-            var emailBodyTemplate = File.ReadAllText(
+            var emailBodyTemplate = await File.ReadAllTextAsync(
                 Path.Combine(
                     Environment.CurrentDirectory,
-                    @"wwwroot\Templates\Auth\reset-password-email.html"
-                    ));
+                    "wwwroot", "Templates", "Auth", "reset-password-email.html"
+                ));
 
             var emailBody = emailBodyTemplate.Replace("{{username}}", userName)
                 .Replace("{{clientUrl}}", clientUrl)
@@ -42,11 +40,11 @@ namespace Fotoblog.BLL.Services.EmailService
         {
             var clientUrl = _configuration.GetSection("Client:Url").Value;
 
-            var emailBodyTemplate = File.ReadAllText(
+            var emailBodyTemplate = await File.ReadAllTextAsync(
                 Path.Combine(
                     Environment.CurrentDirectory,
-                    @"wwwroot\Templates\Auth\acc-confirmation-email.html"
-                    ));
+                    "wwwroot", "Templates", "Auth", "acc-confirmation-email.html"
+                ));
 
             var emailBody = emailBodyTemplate.Replace("{{username}}", userName)
                 .Replace("{{clientUrl}}", clientUrl)
@@ -67,11 +65,22 @@ namespace Fotoblog.BLL.Services.EmailService
                 Text = body
             };
 
+            var smtpHost = _configuration["Email:SMTP"];
+            var smtpPort = int.TryParse(_configuration["Email:Port"], out var parsedPort) ? parsedPort : 587;
+            var enableSsl = bool.TryParse(_configuration["Email:EnableSsl"], out var parsedSsl) ? parsedSsl : true;
+            var username = _configuration["Email:Username"];
+            var password = _configuration["Email:Password"];
+
+            var socketOptions = enableSsl ? SecureSocketOptions.StartTls : SecureSocketOptions.None;
+
             using var smtp = new SmtpClient();
-            await smtp.ConnectAsync(_configuration.GetSection("Email:SMTP").Value, 587, SecureSocketOptions.StartTls);
-            await smtp.AuthenticateAsync(
-                _configuration.GetSection("Email:Username").Value,
-                _configuration.GetSection("Email:Password").Value);
+            await smtp.ConnectAsync(smtpHost, smtpPort, socketOptions);
+
+            if (!string.IsNullOrWhiteSpace(username))
+            {
+                await smtp.AuthenticateAsync(username, password);
+            }
+
             await smtp.SendAsync(email);
             await smtp.DisconnectAsync(true);
 
