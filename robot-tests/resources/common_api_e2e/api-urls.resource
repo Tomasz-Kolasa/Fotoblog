@@ -1,5 +1,5 @@
 *** Variables ***
-${BASE_URL}    https://fotoblog-api-app.azurewebsites.net/api
+${BASE_URL}    %{API_BASE_URL}
 
 ${DELETE_TAG_ENDPOINT}      /Tags/Remove
 ${GET_ALL_TAGS_ENDPOINT}    /Tags/GetAll

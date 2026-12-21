@@ -38,8 +38,8 @@ services:
     ports:
       - "5001:5001"
     environment:
-      - ASPNETCORE_ENVIRONMENT=${DOTNET_ENVIRONMENT:-Development} # Development, if missing in .env
-      - DOTNET_ENVIRONMENT=${DOTNET_ENVIRONMENT:-Development} # Development, if missing in .env
+      - ASPNETCORE_ENVIRONMENT=${DOTNET_ENVIRONMENT:-Testing} # Testing, if missing 
+      - DOTNET_ENVIRONMENT=${DOTNET_ENVIRONMENT:-Testing} # Testing, if missing
       - ASPNETCORE_URLS=http://+:5001
       - Auth__TokenSecretKey=${AUTH_TOKEN_SECRET_KEY}
       - Auth__FirstTimeLoginCreds__Login=${AUTH_FIRST_TIME_LOGIN_CREDS_LOGIN}
@@ -47,21 +47,59 @@ services:
       - Email__Password=${EMAIL_PASSWORD}
       - ConnectionStrings__DefaultConnection=${CONNECTION_STRINGS_DEFAULT_CONNECTION}
       - DOTNET_RUNNING_IN_CONTAINER=true
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/localhost/5001' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
     networks:
       - app-network
 
   frontend:
-      build:
-        context: ./frontend
-        dockerfile: Dockerfile
-        args:
-          - BUILD_MODE=${VUE_BUILD_MODE:-production} # production, if missing in .env
-      ports:
-        - "8080:80"
-      depends_on:
-        - backend
-      networks:
-        - app-network
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        - BUILD_MODE=${VUE_BUILD_MODE:-testing} # testing, if missing
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    networks:
+      - app-network
+
+  postman-tests:
+    build:
+      context: .
+      dockerfile: ./postman/Dockerfile
+    profiles: ["api-tests"]
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      - CI_VALID_USERNAME=${VALID_USER_NAME}
+      - CI_VALID_PASSWORD=${VALID_USER_PASSWORD}
+    volumes:
+      - ./postman/test_report:/app/postman/test_report
+    networks:
+      - app-network
+
+  robot-tests:
+    build: ./robot-tests
+    profiles: ["e2e-tests"]
+    depends_on:
+      backend:
+        condition: service_healthy
+      frontend:
+        condition: service_started
+    environment:
+      - API_BASE_URL=${API_BASE_URL:-http://backend:5001/api} # Default to backend service URL if not set in .env
+      - E2E_BASE_URL=${E2E_BASE_URL:-http://frontend:80} # Default to frontend service URL if not set in .env 
+    volumes:
+      - ./robot-tests/results:/results
+    networks:
+      - app-network
 
 
 networks:

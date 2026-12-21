@@ -3,7 +3,7 @@
 Library    SeleniumLibrary
 
 *** Variables ***
-${BASE_URL}    https://photos.besoftware.pro
+${BASE_URL}    %{E2E_BASE_URL}
 ${LOGIN_PAGE}    ${BASE_URL}/login
 
 

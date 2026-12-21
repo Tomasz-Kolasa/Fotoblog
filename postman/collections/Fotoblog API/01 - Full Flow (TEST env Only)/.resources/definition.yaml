@@ -1,0 +1,8 @@
+$kind: collection
+description: |-
+  This test suit is designed only for TEST environment where the application is in empty state.
+
+  The test suit covers registering a new user (using email activation link).
+
+  Alerady registered user is required for test suit: 02 - Smoke / Read-only.
+order: 616

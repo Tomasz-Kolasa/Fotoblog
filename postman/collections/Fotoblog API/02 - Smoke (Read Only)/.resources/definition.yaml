@@ -1,0 +1,8 @@
+$kind: collection
+description: |-
+  This test suit is designed only for TEST and PROD environments.
+
+  The test suit covers GET tests: logging in with registered user and validation of existing application data / states.
+
+  In TEST environment it relays on 01 - Full Flow (Test Only) where the user is registered and application data added.
+order: 626

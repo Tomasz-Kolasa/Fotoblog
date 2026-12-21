@@ -1,0 +1,128 @@
+name: Automated Tests
+
+on:
+  push:
+    branches: [ "master", "main" ]
+  pull_request:
+    branches: [ "master", "main" ]
+
+jobs:
+
+  postman-api-tests:
+    name: Postman API Tests
+    runs-on: ubuntu-latest
+    environment: test
+    env:
+      # Variables required by docker-compose.yml for the application services
+      MSSQL_SA_PASSWORD: ${{ secrets.MSSQL_SA_PASSWORD }}
+      ASPNETCORE_ENVIRONMENT: "Testing"
+      DOTNET_ENVIRONMENT: "Testing"
+      AUTH_TOKEN_SECRET_KEY: ${{ secrets.AUTH_TOKEN_SECRET_KEY }}
+      AUTH_FIRST_TIME_LOGIN_CREDS_LOGIN: ${{ secrets.AUTH_FIRST_TIME_LOGIN_CREDS_LOGIN }}
+      AUTH_FIRST_TIME_LOGIN_CREDS_PASSWORD: ${{ secrets.AUTH_FIRST_TIME_LOGIN_CREDS_PASSWORD }}
+      CONNECTION_STRINGS_DEFAULT_CONNECTION: ${{ secrets.CONNECTION_STRINGS_DEFAULT_CONNECTION }}
+      VUE_BUILD_MODE: "testing"
+      
+      # Secrets for tests
+      VALID_USER_NAME: ${{ secrets.VALID_USER_NAME }}
+      VALID_USER_PASSWORD: ${{ secrets.VALID_USER_PASSWORD }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build and run Postman tests
+        run: |
+          docker compose --profile api-tests build
+          docker compose --profile api-tests run --rm postman-tests
+
+      - name: Upload Postman Report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: postman-report
+          path: ./postman/test_report/postman_report.txt
+
+      - name: Tear down
+        if: always()
+        run: docker compose --profile api-tests down -v
+
+
+  robot-api-tests:
+    name: Robot Framework API Tests
+    runs-on: ubuntu-latest
+    environment: test
+    env:
+      # Variables required by docker-compose.yml for the application services
+      MSSQL_SA_PASSWORD: ${{ secrets.MSSQL_SA_PASSWORD }}
+      ASPNETCORE_ENVIRONMENT: "Testing"
+      DOTNET_ENVIRONMENT: "Testing"
+      AUTH_TOKEN_SECRET_KEY: ${{ secrets.AUTH_TOKEN_SECRET_KEY }}
+      AUTH_FIRST_TIME_LOGIN_CREDS_LOGIN: ${{ secrets.AUTH_FIRST_TIME_LOGIN_CREDS_LOGIN }}
+      AUTH_FIRST_TIME_LOGIN_CREDS_PASSWORD: ${{ secrets.AUTH_FIRST_TIME_LOGIN_CREDS_PASSWORD }}
+      CONNECTION_STRINGS_DEFAULT_CONNECTION: ${{ secrets.CONNECTION_STRINGS_DEFAULT_CONNECTION }}
+      VUE_BUILD_MODE: "testing"
+      # Secrets for tests
+      VALID_USER_NAME: ${{ secrets.VALID_USER_NAME }}
+      VALID_USER_PASSWORD: ${{ secrets.VALID_USER_PASSWORD }}
+      API_BASE_URL: http://backend:5001/api
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build and run Robot API tests
+        run: |
+          docker compose --profile robot-tests build
+          docker compose --profile robot-tests run --rm robot-tests robot --outputdir results tests/api
+
+      - name: Upload Robot Framework results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: robot-api-results
+          path: robot-tests/results/
+
+      - name: Tear down
+        if: always()
+        run: docker compose --profile robot-tests down -v
+
+
+  robot-e2e-tests:
+    name: Robot Framework E2E Tests
+    runs-on: ubuntu-latest
+    environment: test
+    env:
+      # Variables required by docker-compose.yml for the application services
+      MSSQL_SA_PASSWORD: ${{ secrets.MSSQL_SA_PASSWORD }}
+      ASPNETCORE_ENVIRONMENT: "Testing"
+      DOTNET_ENVIRONMENT: "Testing"
+      AUTH_TOKEN_SECRET_KEY: ${{ secrets.AUTH_TOKEN_SECRET_KEY }}
+      AUTH_FIRST_TIME_LOGIN_CREDS_LOGIN: ${{ secrets.AUTH_FIRST_TIME_LOGIN_CREDS_LOGIN }}
+      AUTH_FIRST_TIME_LOGIN_CREDS_PASSWORD: ${{ secrets.AUTH_FIRST_TIME_LOGIN_CREDS_PASSWORD }}
+      CONNECTION_STRINGS_DEFAULT_CONNECTION: ${{ secrets.CONNECTION_STRINGS_DEFAULT_CONNECTION }}
+      VUE_BUILD_MODE: "testing"
+      # Secrets for tests
+      VALID_USER_NAME: ${{ secrets.VALID_USER_NAME }}
+      VALID_USER_PASSWORD: ${{ secrets.VALID_USER_PASSWORD }}
+      E2E_BASE_URL: http://frontend:80
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build and run Robot E2E tests
+        run: |
+          docker compose --profile robot-tests build
+          docker compose --profile robot-tests run --rm robot-tests robot --outputdir results tests/e2e
+
+      - name: Upload Robot Framework results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: robot-e2e-results
+          path: robot-tests/results/
+
+      - name: Tear down
+        if: always()
+        run: docker compose --profile robot-tests down -v

@@ -4,10 +4,10 @@ variables:
     secret: true
     disabled: false
   - key: validPwd
-    value: REPLACE_IN_CI
+    secret: true
     disabled: false
   - key: validUsername
-    value: REPLACE_IN_CI
+    secret: true
     disabled: false
   - key: validFormedEmail
     value: example@gmail.com
@@ -26,6 +26,15 @@ variables:
     disabled: false
   - key: json_web_token_0xzw
     secret: true
+    disabled: false
+  - key: SuperuserName
+    secret: true
+    disabled: false
+  - key: SuperuserPwd
+    secret: true
+    disabled: false
+  - key: userEmail
+    value: user@gmail.com
     disabled: false
 auth:
   type: bearer

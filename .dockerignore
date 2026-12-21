@@ -1,0 +1,72 @@
+# Git / Version Control
+.git
+.gitignore
+.github/
+
+# IDE & Editors
+.vs/
+.vscode/
+robot-tests/vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.rsuser
+*.userprefs
+
+# Secrets & local env files
+.env
+.env.*
+backend/Fotoblog/appsettings.Development.json
+
+# .NET build results & caches
+**/[Bb]in/
+**/[Oo]bj/
+**/[Ll]og/
+**/[Ll]ogs/
+[Dd]ebug/
+[Rr]elease/
+artifacts/
+*.pdb
+*.nuget.props
+*.nuget.targets
+*.nupkg
+*.snupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+publish/
+
+# Frontend (Node / Vue)
+**/node_modules/
+**/dist/
+**/build/
+**/out/
+.npm
+.eslintcache
+.stylelintcache
+*.tsbuildinfo
+
+# Python / Robot Framework
+robot-tests/.venv/
+**/__pycache__/
+*.pyc
+robot-tests/results/
+
+# Postman reports
+postman/test_report/
+
+# Local uploaded photos (but keeping Postman and Robot Framework test data)
+photos/
+!postman/data/photos/
+!postman/data/photos/**
+
+!robot-tests/test-data/**
+
+# Misc & OS files
+*.log
+*.tmp
+*.cache
+~$*
+*~
+README.md
+docker-compose.yml

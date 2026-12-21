@@ -1,0 +1,15 @@
+#This docker-compose file is used for test development purposes, it overrides some settings from the main docker-compose.yml file.
+services:
+  postman-tests:
+    # override CMD from Dockerfile, so that the container doesn't shut down immediately
+    command: ["tail", "-f", "/dev/null"]
+    volumes:
+      # two-way synchronization (host <-> container)
+      - ./.postman:/app/.postman
+      - ./postman:/app/postman
+
+  robot-tests:
+    command: ["tail", "-f", "/dev/null"]
+    volumes:
+      # two-way synchronization (host <-> container)
+      - ./robot-tests:/app

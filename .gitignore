@@ -6,9 +6,8 @@
 # Manually added
 photos/
 !postman/data/photos/
-postman/data/photos/*
-!postman/data/photos/*.jpg
-!robot-tests/test-data/*
+!postman/data/photos/**
+!robot-tests/test-data/**
 
 # User-specific files
 *.rsuser
@@ -355,7 +354,6 @@ MigrationBackup/
 
 # Ionide (cross platform F# VS Code tools) working folder
 .ionide/
-azure.txt
 backend/Fotoblog/appsettings.Development.json
 .env
 

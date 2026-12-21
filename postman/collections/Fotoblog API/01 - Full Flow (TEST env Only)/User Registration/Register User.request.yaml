@@ -1,0 +1,52 @@
+$kind: http-request
+url: "{{baseUrl}}/Auth/RegisterAdmin"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"userName\": \"{{vault:validUsername}}\",\r
+
+    \    \"email\": \"{{userEmail}}\",\r
+
+    \    \"password\": \"{{vault:validPwd}}\",\r
+
+    \    \"confirmPassword\": \"{{vault:validPwd}}\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{jwtToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Response has valid JSON structure", function () {
+          pm.response.to.be.json;
+      });
+
+      pm.test("Response body contains expected fields", function () {
+          const jsonData = pm.response.json();
+          pm.expect(jsonData).to.have.property("status", true);
+          pm.expect(jsonData).to.have.property("errorCode");
+      });
+
+      pm.test("Response should have expected error code and status", function () {
+          const jsonData = pm.response.json();
+          pm.expect(jsonData.errorCode).to.equal(null);
+          pm.expect(jsonData.status).to.equal(true);
+      });
+
+      pm.test("Content-Type is application/json", function () {
+          pm.response.to.have.header("Content-Type", "application/json; charset=utf-8");
+      });
+    language: text/javascript
+  - type: beforeRequest
+    code: ""
+    language: text/javascript
+examples: .resources/Register User.resources/examples
+order: 5000
