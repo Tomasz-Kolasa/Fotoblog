@@ -1,5 +1,4 @@
 $kind: collection
-name: /Photos/Delete
 description: |-
   This scenario verifies if photo added in /Photos/AddNew scenario can be reomoved.
 
@@ -14,4 +13,4 @@ description: |-
   2. Find ID of the photos with Title of previously added photo
       
   3. send request
-order: 6146
+order: 1292

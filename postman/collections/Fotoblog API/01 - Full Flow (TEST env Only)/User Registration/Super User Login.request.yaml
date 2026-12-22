@@ -3,7 +3,7 @@ url: "{{baseUrl}}/Auth/Login"
 method: POST
 body:
   type: json
-  content: '{"password":"{{validPwd}}","userName":"{{validUsername}}"}'
+  content: '{"password":"{{SuperuserPwd}}","userName":"{{SuperuserName}}"}'
 auth:
   type: noauth
 scripts:
@@ -34,4 +34,4 @@ scripts:
           pm.collectionVariables.set("jwtToken", jsonData.data);
       });
     language: text/javascript
-order: 4000
+order: 1000

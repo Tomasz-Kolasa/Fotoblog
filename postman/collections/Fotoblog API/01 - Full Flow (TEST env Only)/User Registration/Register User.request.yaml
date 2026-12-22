@@ -49,4 +49,4 @@ scripts:
     code: ""
     language: text/javascript
 examples: .resources/Register User.resources/examples
-order: 5000
+order: 2000

@@ -34,7 +34,8 @@ scripts:
 
       \r
 
-      pm.test(\"Response body has correct structure and values\", function () {\r
+      pm.test(\"Response body has correct structure and values\", function ()
+      {\r
 
       \    pm.response.to.have.jsonBody({\r
 
@@ -49,4 +50,4 @@ scripts:
   - type: beforeRequest
     code: ""
     language: text/javascript
-order: 1789657020748
+order: 2000

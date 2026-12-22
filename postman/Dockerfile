@@ -20,7 +20,7 @@ RUN mkdir -p /app/postman/test_report
 
 CMD ["sh", "-c", "postman collection run \"./postman/collections/Fotoblog API\" \
     -e ./postman/environments/TEST.environment.yaml \
-    #-d ./postman/data/auth_test_data.json \
+    -d ./postman/data/auth_test_data.json \
     --env-var \"validUsername=$CI_VALID_USERNAME\" \
     --env-var \"validPwd=$CI_VALID_PASSWORD\" \
     --env-var \"SuperuserName=$AUTH_FIRST_TIME_LOGIN_CREDS_LOGIN\" \

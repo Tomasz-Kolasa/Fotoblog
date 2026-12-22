@@ -1,12 +1,8 @@
 $kind: http-request
-url: "{{baseUrl}}/Tags/AddNew"
-method: POST
+url: "{{baseUrl}}/Tags/Remove/{{testTagId}}"
+method: DELETE
 headers:
   Authorization: Bearer {{jwtToken}}
-  Content-Type: application/json
-body:
-  type: json
-  content: '{"name":"{{testTagName}}"}'
 auth:
   type: noauth
 scripts:
@@ -28,12 +24,25 @@ scripts:
           pm.expect(jsonData).to.have.property("status");
       });
 
-      pm.test("Tag created successfully", function () {
+      pm.test("Tag removed successfully", function () {
           pm.expect(jsonData.errorCode).to.be.null;
           pm.expect(jsonData.status).to.be.true;
       });
+
+      pm.test("Tag endpoint related variables are cleared from collection variables", function () {
+          pm.collectionVariables.unset("testTagId");
+          pm.collectionVariables.unset("testTagName");
+          pm.collectionVariables.unset("testTagUpdated");
+          pm.expect(pm.collectionVariables.get("testTagId")).to.be.undefined;
+          pm.expect(pm.collectionVariables.get("testTagName")).to.be.undefined;
+          pm.expect(pm.collectionVariables.get("testTagUpdated")).to.be.undefined;
+      });
     language: text/javascript
   - type: beforeRequest
-    code: pm.collectionVariables.set("testTagName", "TestTag");
+    code: |-
+      const tagId = pm.collectionVariables.get("testTagId");
+      if (!tagId) {
+          pm.execution.skipRequest();
+      }
     language: text/javascript
-order: 1000
+order: 5000

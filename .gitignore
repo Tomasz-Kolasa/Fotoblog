@@ -366,3 +366,4 @@ out/
 .stylelintcache
 .tsbuildinfo
 *.tsbuildinfo
+postman/test_report/postman_report.txt

@@ -2,3 +2,7 @@ name: PROD
 values:
   - key: baseUrl
     value: 'https://fotoblog-api-app.azurewebsites.net/api'
+  - key: ''
+    value: ''
+  - key: ''
+    value: ''

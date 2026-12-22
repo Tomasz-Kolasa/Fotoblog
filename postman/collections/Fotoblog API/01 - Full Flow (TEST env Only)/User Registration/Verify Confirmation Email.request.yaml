@@ -1,0 +1,54 @@
+$kind: http-request
+url: "{{mailpitUrl}}/api/v1/message/latest"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Response body is valid JSON", function () {
+          pm.response.to.be.json;
+      });
+
+      pm.test("Response contains expected fields", function () {
+          const jsonData = pm.response.json();
+          pm.expect(jsonData).to.have.property("ID");
+          pm.expect(jsonData).to.have.property("MessageID");
+          pm.expect(jsonData).to.have.property("Subject");
+          pm.expect(jsonData).to.have.property("To");
+          pm.expect(jsonData).to.have.property("Text");
+      });
+
+      pm.test("User email address address is correct", function () {
+          const jsonData = pm.response.json();
+          pm.expect(jsonData.To[0].Address).to.eql(pm.collectionVariables.get("userEmail"));
+      });
+
+
+      pm.test("Message contains activation link", function () {
+          const text = pm.response.json().Text;
+
+          const host = pm.environment.get("hostUrl");
+          const escapedBaseUrl = host.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          const regex = new RegExp(`${escapedBaseUrl}/confirm-email/[^\\s/]+/[0-9a-f-]{36}`, 'i');
+
+          const link = text.match(regex)?.[0] ?? null;
+          console.log(link);
+
+          pm.expect(link).to.match(regex, "Activation link does not match expected format");
+
+          const userEmail = pm.collectionVariables.get("userEmail");
+          pm.expect(link).to.include(userEmail, "Activation link does not include expected user email");
+
+          const token = link.split('/').pop();
+          console.log(token);
+
+          pm.expect(token).to.match(/[0-9a-f-]{36}/, "Token does not match expected format");
+
+          pm.collectionVariables.set("confirmationToken", token);
+
+      });
+    language: text/javascript
+order: 3440

@@ -36,6 +36,22 @@ variables:
   - key: userEmail
     value: user@gmail.com
     disabled: false
+  - key: confirmationToken
+    value: ""
+    disabled: false
+  - key: testTagName
+    value: ""
+    disabled: false
+  - key: testTagUpdated
+    value: ""
+    disabled: false
+scripts:
+  - type: http:beforeRequest
+    code: |-
+      if (pm.info.iteration > 0 && pm.info.requestName !== "Unsuccessful Login - Wrong Username") {
+          pm.execution.skipRequest();
+      }
+    language: text/javascript
 auth:
   type: bearer
   credentials:

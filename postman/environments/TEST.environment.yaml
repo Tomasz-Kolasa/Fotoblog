@@ -2,3 +2,7 @@ name: TEST
 values:
   - key: baseUrl
     value: 'http://backend:5001/api'
+  - key: hostUrl
+    value: ''
+  - key: mailpitUrl
+    value: ''
