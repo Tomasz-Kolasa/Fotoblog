@@ -80,6 +80,8 @@ services:
     environment:
       - CI_VALID_USERNAME=${VALID_USER_NAME}
       - CI_VALID_PASSWORD=${VALID_USER_PASSWORD}
+      - CI_SUPERUSER_NAME=${AUTH_FIRST_TIME_LOGIN_CREDS_LOGIN}
+      - CI_SUPERUSER_PASSWORD=${AUTH_FIRST_TIME_LOGIN_CREDS_PASSWORD}
     volumes:
       - ./postman/test_report:/app/postman/test_report
     networks:

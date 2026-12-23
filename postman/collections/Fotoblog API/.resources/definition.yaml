@@ -4,10 +4,10 @@ variables:
     secret: true
     disabled: false
   - key: validPwd
-    secret: true
+    value: USE_ENV_VAR
     disabled: false
   - key: validUsername
-    secret: true
+    value: USE_ENV_VAR
     disabled: false
   - key: validFormedEmail
     value: example@gmail.com
@@ -25,13 +25,13 @@ variables:
     value: ""
     disabled: false
   - key: json_web_token_0xzw
-    secret: true
+    value: ""
     disabled: false
   - key: SuperuserName
-    secret: true
+    value: USE_ENV_VAR
     disabled: false
   - key: SuperuserPwd
-    secret: true
+    value: USE_ENV_VAR
     disabled: false
   - key: userEmail
     value: user@gmail.com

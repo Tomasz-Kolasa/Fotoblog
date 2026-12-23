@@ -3,6 +3,6 @@ values:
   - key: baseUrl
     value: 'http://backend:5001/api'
   - key: hostUrl
-    value: ''
+    value: 'http://frontend:80'
   - key: mailpitUrl
-    value: ''
+    value: 'http://mailpit:8025'

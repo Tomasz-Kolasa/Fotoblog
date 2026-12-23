@@ -23,6 +23,6 @@ CMD ["sh", "-c", "postman collection run \"./postman/collections/Fotoblog API\" 
     -d ./postman/data/auth_test_data.json \
     --env-var \"validUsername=$CI_VALID_USERNAME\" \
     --env-var \"validPwd=$CI_VALID_PASSWORD\" \
-    --env-var \"SuperuserName=$AUTH_FIRST_TIME_LOGIN_CREDS_LOGIN\" \
-    --env-var \"SuperuserPwd=$AUTH_FIRST_TIME_LOGIN_CREDS_PASSWORD\" \
+    --env-var \"SuperuserName=$CI_SUPERUSER_NAME\" \
+    --env-var \"SuperuserPwd=$CI_SUPERUSER_PASSWORD\" \
     --reporters cli > ./postman/test_report/postman_report.txt"]

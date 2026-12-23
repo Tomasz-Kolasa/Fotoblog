@@ -5,13 +5,13 @@ body:
   type: json
   content: "{\r
 
-    \    \"userName\": \"{{vault:validUsername}}\",\r
+    \    \"userName\": \"{{validUsername}}\",\r
 
     \    \"email\": \"{{userEmail}}\",\r
 
-    \    \"password\": \"{{vault:validPwd}}\",\r
+    \    \"password\": \"{{validPwd}}\",\r
 
-    \    \"confirmPassword\": \"{{vault:validPwd}}\"\r
+    \    \"confirmPassword\": \"{{validPwd}}\"\r
 
     }"
 auth:
