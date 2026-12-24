@@ -87,19 +87,35 @@ services:
     networks:
       - app-network
 
-  robot-tests:
+  robot-api-tests:
+      build: ./robot-tests
+      profiles: ["robot-api-tests"]
+      depends_on:
+        backend:
+          condition: service_healthy
+      environment:
+        - API_BASE_URL=${API_BASE_URL:-http://backend:5001/api}
+      volumes:
+        - ./robot-tests/results:/app/results
+      command: ["robot", "--outputdir", "results", "tests/api"]
+      networks:
+        - app-network
+
+
+  robot-e2e-tests:
     build: ./robot-tests
-    profiles: ["e2e-tests"]
+    profiles: ["robot-e2e-tests"]
     depends_on:
       backend:
         condition: service_healthy
       frontend:
         condition: service_started
     environment:
-      - API_BASE_URL=${API_BASE_URL:-http://backend:5001/api} # Default to backend service URL if not set in .env
-      - E2E_BASE_URL=${E2E_BASE_URL:-http://frontend:80} # Default to frontend service URL if not set in .env 
+      - API_BASE_URL=${API_BASE_URL:-http://backend:5001/api}
+      - E2E_BASE_URL=${E2E_BASE_URL:-http://frontend:80}
     volumes:
-      - ./robot-tests/results:/results
+      - ./robot-tests/results:/app/results
+    command: ["robot", "--outputdir", "results", "tests/e2e"]
     networks:
       - app-network
 

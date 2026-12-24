@@ -73,8 +73,8 @@ jobs:
 
       - name: Build and run Robot API tests
         run: |
-          docker compose --profile robot-tests build
-          docker compose --profile robot-tests run --rm robot-tests robot --outputdir results tests/api
+          docker compose --profile robot-api-tests build
+          docker compose --profile robot-api-tests run --rm robot-api-tests
 
       - name: Upload Robot Framework results
         if: always()
@@ -113,8 +113,8 @@ jobs:
 
       - name: Build and run Robot E2E tests
         run: |
-          docker compose --profile robot-tests build
-          docker compose --profile robot-tests run --rm robot-tests robot --outputdir results tests/e2e
+          docker compose --profile robot-e2e-tests build
+          docker compose --profile robot-e2e-tests run --rm robot-e2e-tests
 
       - name: Upload Robot Framework results
         if: always()
