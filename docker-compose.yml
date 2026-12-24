@@ -73,7 +73,7 @@ services:
     build:
       context: .
       dockerfile: ./postman/Dockerfile
-    profiles: ["api-tests"]
+    profiles: ["robot-api-tests"]
     depends_on:
       backend:
         condition: service_healthy
