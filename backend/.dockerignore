@@ -1,0 +1,49 @@
+# IDE & Editors
+.git/
+.vs/
+.vscode/
+robot-tests/vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.rsuser
+*.userprefs
+
+# Secrets & local env files
+.env
+.env.*
+**/.env
+**/.env.*
+Fotoblog/appsettings.Development.json
+**/secrets.json
+
+# .NET build results & caches
+**/[Bb]in/
+**/[Oo]bj/
+**/[Ll]og/
+**/[Ll]ogs/
+[Dd]ebug/
+[Rr]elease/
+artifacts/
+*.pdb
+*.nuget.props
+*.nuget.targets
+*.nupkg
+*.snupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+publish/
+**/TestResults/
+*.trx
+
+**/photos/**
+**/PublishProfiles/**
+
+# Misc & OS files
+*.log
+*.tmp
+*.cache
+~$*
+*~
+README.md
