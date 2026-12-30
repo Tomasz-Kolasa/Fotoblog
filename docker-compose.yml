@@ -38,9 +38,9 @@ services:
     ports:
       - "5001:5001"
     environment:
-      - ASPNETCORE_ENVIRONMENT=${DOTNET_ENVIRONMENT:-Testing} # Testing, if missing 
+      - ASPNETCORE_ENVIRONMENT=${ASPNETCORE_ENVIRONMENT:-Testing} # Testing, if missing
       - DOTNET_ENVIRONMENT=${DOTNET_ENVIRONMENT:-Testing} # Testing, if missing
-      - ASPNETCORE_URLS=http://+:5001
+      - ASPNETCORE_URLS=${ASPNETCORE_URLS:-http://+:5001}
       - Auth__TokenSecretKey=${AUTH_TOKEN_SECRET_KEY}
       - Auth__FirstTimeLoginCreds__Login=${AUTH_FIRST_TIME_LOGIN_CREDS_LOGIN}
       - Auth__FirstTimeLoginCreds__Password=${AUTH_FIRST_TIME_LOGIN_CREDS_PASSWORD}
@@ -94,7 +94,16 @@ services:
         backend:
           condition: service_healthy
       environment:
+        - VALID_USER_NAME=${VALID_USER_NAME}
+        - VALID_USER_PASSWORD=${VALID_USER_PASSWORD}
+        - AUTH_FIRST_TIME_LOGIN_CREDS_LOGIN=${AUTH_FIRST_TIME_LOGIN_CREDS_LOGIN}
+        - AUTH_FIRST_TIME_LOGIN_CREDS_PASSWORD=${AUTH_FIRST_TIME_LOGIN_CREDS_PASSWORD}
         - API_BASE_URL=${API_BASE_URL:-http://backend:5001/api}
+        - E2E_BASE_URL=${E2E_BASE_URL:-http://frontend:80}
+        - MAILPIT_URL=http://mailpit:8025
+        - MAILPIT_LATEST_MESSAGE_ENDPOINT=/api/v1/message/latest
+        - USER_EMAIL_ADDRESS=${USER_EMAIL_ADDRESS}
+
       volumes:
         - ./robot-tests/results:/app/results
       command: ["robot", "--outputdir", "results", "tests/api"]
