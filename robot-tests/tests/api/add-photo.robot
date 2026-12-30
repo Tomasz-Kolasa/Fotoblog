@@ -7,10 +7,10 @@ NOTE:
 
 
 *** Settings ***
-Resource   ${CURDIR}${/}..${/}..${/}resources${/}api${/}base.resource
-Resource     ${CURDIR}${/}..${/}..${/}resources${/}api${/}common.resource
+Resource    .${/}..${/}..${/}resources${/}common_api_e2e${/}auth.resource
+Resource     .${/}..${/}..${/}resources${/}api${/}common.resource
 
-Suite Setup    Set Bearer Token And Create API Session
+Suite Setup    Login User Set Bearer Token And Create API Session
 Test Teardown    Delete Test Photo By Title    ${EXAMPLE_PHOTO_TITLE}
 Suite Teardown    Delete All Sessions
 

@@ -1,7 +1,7 @@
 *** Settings ***
 Library    RequestsLibrary
 Library    OperatingSystem
-Resource    ${CURDIR}${/}..${/}common_api_e2e${/}api-urls.resource
+Resource    ${CURDIR}${/}..${/}common_api_e2e${/}urls.resource
 
 *** Keywords ***
 Delete Test Photo By Title

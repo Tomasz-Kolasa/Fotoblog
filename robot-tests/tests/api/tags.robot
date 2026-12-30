@@ -1,11 +1,11 @@
 *** Settings ***
 Library    RequestsLibrary
 Library    Collections
-Library    ../../resources/api/CustomLibrary.py
+Library    .${/}..${/}..${/}resources${/}api${/}CustomLibrary.py
 
-Resource    ../../resources/api/base.resource
+Resource    .${/}..${/}..${/}resources${/}common_api_e2e${/}auth.resource
 
-Suite Setup     Set Bearer Token And Create API Session
+Suite Setup     Login User Set Bearer Token And Create API Session
 Suite Teardown    Delete All Sessions
 
 

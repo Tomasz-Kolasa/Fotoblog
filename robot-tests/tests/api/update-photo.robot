@@ -8,10 +8,10 @@ ${TEST_PHOTO_OBJECT} contains holds data of the test photo created via POST requ
 *** Settings ***
 
 Library    OperatingSystem
-Resource   ${CURDIR}${/}..${/}..${/}resources${/}api${/}base.resource
+Resource   ${CURDIR}${/}..${/}..${/}resources${/}common_api_e2e${/}auth.resource
 Resource     ${CURDIR}${/}..${/}..${/}resources${/}api${/}common.resource
 
-Suite Setup    Set Bearer Token And Create API Session
+Suite Setup    Login User Set Bearer Token And Create API Session
 Test Setup    Prepare Test Photo Data
 Test Teardown    Delete Test Photo Data
 Suite Teardown    Delete All Sessions
