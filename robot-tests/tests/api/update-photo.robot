@@ -32,6 +32,8 @@ ${content_type}    image/jpeg
 *** Test Cases ***
 
 Photo Title and Description Update
+    [Documentation]    Updates the title and description of the test photo and verifies the response
+    [Tags]    api    regression    no-prod    update-photos
     Log    Test photo object: ${TEST_PHOTO_OBJECT}
     ${TEST_PHOTO_OBJECT}[title]=    Set Variable    Title Updated
     ${TEST_PHOTO_OBJECT}[description]=    Set Variable    Description Updated
@@ -42,6 +44,8 @@ Photo Title and Description Update
 
 
 Photo Title Update With No Description
+    [Documentation]    Updates the title of the test photo and clears the description, verifying the response
+    [Tags]    api    regression    no-prod    update-photos
     Log    Test photo object: ${TEST_PHOTO_OBJECT}
     ${TEST_PHOTO_OBJECT}[title]=    Set Variable    Title Updated
     ${TEST_PHOTO_OBJECT}[description]=    Set Variable    ${EMPTY}
@@ -51,6 +55,8 @@ Photo Title Update With No Description
     Should Be Equal    ${response.json()['errorCode']}    ${none}
 
 Photo Update With Too Long Title
+    [Documentation]    Updates the title of the test photo with a too long title and expects a failure response
+    [Tags]    api    regression    no-prod    update-photos
     Log    Test photo object: ${TEST_PHOTO_OBJECT}
     ${TEST_PHOTO_OBJECT}[title]=    Set Variable    Title Updated With Too Long Text
     ${response}=    Update Photo    ${TEST_PHOTO_OBJECT}    400
@@ -58,6 +64,8 @@ Photo Update With Too Long Title
     Should Be Equal As Strings    ${response.json()['title']}    One or more validation errors occurred.
 
 Photo Update With Too Short Title
+    [Documentation]    Updates the title of the test photo with a too short title and expects a failure response
+    [Tags]    api    regression    no-prod    update-photos
     Log    Test photo object: ${TEST_PHOTO_OBJECT}
     ${TEST_PHOTO_OBJECT}[title]=    Set Variable    A
     ${response}=    Update Photo    ${TEST_PHOTO_OBJECT}    400
@@ -65,6 +73,8 @@ Photo Update With Too Short Title
     Should Be Equal As Strings    ${response.json()['title']}    One or more validation errors occurred.
 
 Photo Update With Too Long Description
+    [Documentation]    Updates the description of the test photo with a too long description and expects a failure response
+    [Tags]    api    regression    no-prod    update-photos
     Log    Test photo object: ${TEST_PHOTO_OBJECT}
     ${TEST_PHOTO_OBJECT}[title]=    Set Variable    Title Updated
     ${TEST_PHOTO_OBJECT}[description]=    Set Variable    Description Updated With Too Long Text Should Be Not Accepted By API

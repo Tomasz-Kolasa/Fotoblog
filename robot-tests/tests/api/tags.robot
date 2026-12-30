@@ -17,7 +17,7 @@ ${New-Tag-Name}    abstraction
 *** Test Cases ***
 Add New Tag Response Should Be 200
     [Documentation]    Adds a new photo tag using POST
-    [Tags]    API    tags
+    [Tags]    api    regression    no-prod    tags
     
     Delete Tag If Present    ${New-Tag-Name}
 
@@ -30,7 +30,7 @@ Add New Tag Response Should Be 200
 
 Get All Tags Should Contain Relevant Status Fields And Newly Added Tag
     [Documentation]    Get tags available for the photos using GET and check if new tag is there
-    [Tags]    API    tags
+    [Tags]    api    regression    no-prod    tags
     ${response}    GET On Session   fotoblog    ${GET_ALL_TAGS_ENDPOINT}
     Should Be Equal As Strings    ${response.status_code}    200
     Response Should Contain Relevant Status Fields    ${response.text}
@@ -39,7 +39,7 @@ Get All Tags Should Contain Relevant Status Fields And Newly Added Tag
 
 Delete Tag Response Should Be 200 And Tag Should Not Be Present
     [Documentation]    Deletes the newly added tag using DELETE
-    [Tags]    API    tags
+    [Tags]    api    regression    no-prod    tags
     ${response}    GET On Session   fotoblog    ${GET_ALL_TAGS_ENDPOINT}
     Should Be Equal As Strings    ${response.status_code}    200
     ${id}    Get Tag ID    ${response.json()['data']}    ${New-Tag-Name}

@@ -36,6 +36,8 @@ PNG Image Upload          ${TEST_IMAGE_PNG_PATH}            image/png
 
 Upload Photo With MIME Type Mismatch Should Fail
     [Template]    NONE
+    [Documentation]    Uploads a photo with a MIME type mismatch and expects a failure response
+    [Tags]    api    regression    no-prod    add-photo
     ${response}=    Upload Photo    ${TEST_IMAGE_INVALID_CONTENT_TYPE}    400    image/jpeg    ${EXAMPLE_PHOTO_TITLE}    ${EXAMPLE_PHOTO_DESCRIPTION}
     Should Be Equal As Strings    ${response.status_code}    400
 

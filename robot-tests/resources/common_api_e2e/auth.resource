@@ -17,11 +17,16 @@ Ensure Test User Exists
     ...    If the login is successful, it registers the user and activates the account via Mailpit.
 
     # 1. try login first-time-user via API with first time login credentials (username and password)
-    ${token_or_empty}=    Login User    ${FIRST_TIME_LOGIN_CREDS_LOGIN.value}    ${FIRST_TIME_LOGIN_CREDS_PASSWORD.value}
+    ${prev_log_level}    Set Log Level    NONE
+    TRY
+        ${token_or_empty}=    Login User    ${FIRST_TIME_LOGIN_CREDS_LOGIN.value}    ${FIRST_TIME_LOGIN_CREDS_PASSWORD.value}
+    FINALLY
+        Set Log Level    ${prev_log_level}
+    END
 
     # 2. if login wasn't successful, regular user is probably registered already, so we can skip registration and activation
     IF    $token_or_empty == ''
-        Log    Test user '${USERNAME.value}' already exists. Skipping registration.
+        Log    Test user already exists. Skipping registration.
         RETURN
     END
 
@@ -97,7 +102,12 @@ Register User
     ${params}    Create Dictionary    userName=${username}    password=${password}    email=${email}    confirmPassword=${password}
     ${headers}   Create Dictionary    Content-Type=application/json    Authorization=Bearer ${token}
 
+    ${prev_log_level}    Set Log Level    NONE
+    TRY
     ${response}    POST    ${BASE_URL}${REGISTER_ENDPOINT}    json=${params}    headers=${headers}
+    FINALLY
+        Set Log Level    ${prev_log_level}
+    END    
     
     RETURN    ${response.status_code}
 
@@ -117,7 +127,12 @@ Login User
     ${params}    Create Dictionary    userName=${username}    password=${password}
     ${headers}   Create Dictionary    Content-Type=application/json
 
-    ${response}    POST    ${BASE_URL}${LOGIN_ENDPOINT}    json=${params}    headers=${headers}    expected_status=any
+    ${prev_log_level}    Set Log Level    NONE
+    TRY
+        ${response}    POST    ${BASE_URL}${LOGIN_ENDPOINT}    json=${params}    headers=${headers}    expected_status=any
+    FINALLY
+        Set Log Level    ${prev_log_level}
+    END
 
     IF    ${response.status_code} == 200
         RETURN    ${response.json()['data']}
