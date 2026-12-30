@@ -48,7 +48,7 @@ scripts:
 
       pm.test("Response contains added test photo with the expected title", function () {
           
-          // save data for the Photos/Delete request
+          // save data for the Delete request
           const photoTitle = pm.collectionVariables.get("photoTitle");
           const foundTestPhotos = jsonData.data.filter(photo => photo.title.includes(photoTitle));
           pm.collectionVariables.set("foundTestPhotosIds", JSON.stringify(foundTestPhotos.map(photo => photo.id)));
